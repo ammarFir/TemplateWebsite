@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Website</title>
+    <!-- Font Awesome buat ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* RESET & GLOBAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            padding: 40px 35px;
+            transition: 0.3s;
+        }
+
+        /* HERO / PROFILE */
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #6c5ce7, #a29bfe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 12px 28px rgba(108, 92, 231, 0.25);
+        }
+
+        .intro h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .intro .tagline {
+            font-size: 18px;
+            color: #6c5ce7;
+            font-weight: 500;
+            margin: 6px 0 10px;
+        }
+
+        .intro p {
+            color: #475569;
+            line-height: 1.7;
+            max-width: 400px;
+        }
+
+        .social {
+            margin-top: 14px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .social a {
+            color: #1e293b;
+            font-size: 22px;
+            transition: 0.2s;
+        }
+
+        .social a:hover {
+            color: #6c5ce7;
+            transform: translateY(-3px);
+        }
+
+        /* DIVIDER */
+        .divider {
+            margin: 35px 0 30px;
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, #e2e8f0, #cbd5e1, #e2e8f0);
+        }
+
+        /* SKILLS / LAYANAN */
+        .skills h3 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills h3 i {
+            color: #6c5ce7;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-items span {
+            background: #f1f5f9;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .skill-items span:hover {
+            background: #6c5ce7;
+            color: white;
+            border-color: #6c5ce7;
+            transform: scale(1.02);
+        }
+
+        /* PROJECT PREVIEW */
+        .projects {
+            margin-top: 30px;
+        }
+
+        .projects h3 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .projects h3 i {
+            color: #6c5ce7;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .project-item {
+            background: #f8fafc;
+            padding: 18px 16px;
+            border-radius: 18px;
+            border-left: 4px solid #6c5ce7;
+            transition: 0.25s;
+        }
+
+        .project-item:hover {
+            background: #f1f5f9;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .project-item h4 {
+            font-size: 16px;
+            color: #0f172a;
+        }
+
+        .project-item p {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .project-item .tag {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 11px;
+            background: #e2e8f0;
+            padding: 3px 12px;
+            border-radius: 30px;
+            color: #334155;
+        }
+
+        /* CTA */
+        .cta {
+            margin-top: 35px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.25s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background: #6c5ce7;
+            color: white;
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #5a4bd1;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(108, 92, 231, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-outline:hover {
+            border-color: #6c5ce7;
+            color: #6c5ce7;
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px 20px;
+            }
+
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .intro p {
+                max-width: 100%;
+            }
+
+            .social {
+                justify-content: center;
+            }
+
+            .cta {
+                justify-content: center;
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- Profile -->
+        <div class="profile">
+            <div class="avatar">BR</div>
+            <div class="intro">
+                <h1>Budi Raharjo</h1>
+                <div class="tagline">👨‍💻 Web Developer &amp; UI Enthusiast</div>
+                <p>Membangun pengalaman digital yang sederhana, cepat, dan estetis.</p>
+                <div class="social">
+                    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Skills -->
+        <div class="skills">
+            <h3><i class="fas fa-code"></i> Tech Stack</h3>
+            <div class="skill-items">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>React</span>
+                <span>Tailwind</span>
+                <span>Figma</span>
+                <span>Git</span>
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="projects">
+            <h3><i class="fas fa-folder-open"></i> Recent Projects</h3>
+            <div class="project-grid">
+                <div class="project-item">
+                    <h4>Portfolio Studio</h4>
+                    <p>Landing page kreatif untuk desainer.</p>
+                    <span class="tag">#NextJS</span>
+                </div>
+                <div class="project-item">
+                    <h4>Weather App</h4>
+                    <p>Real-time cuaca dengan API.</p>
+                    <span class="tag">#VanillaJS</span>
+                </div>
+                <div class="project-item">
+                    <h4>TaskFlow</h4>
+                    <p>Aplikasi to-do list minimalis.</p>
+                    <span class="tag">#React</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta">
+            <a href="#" class="btn btn-primary"><i class="fas fa-envelope"></i> Hubungi Saya</a>
+            <a href="#" class="btn btn-outline"><i class="fas fa-file-alt"></i> Lihat CV</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
