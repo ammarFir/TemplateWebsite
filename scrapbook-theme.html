@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrapbook Portfolio</title>
+    <!-- Font tangan -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@300;400&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4efe6;
+            font-family: 'Inter', sans-serif;
+            padding: 30px;
+            color: #1e1e1e;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ELEMEN KAYA TEMPELAN */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .hero .photo {
+            width: 300px;
+            height: 350px;
+            background: #d9d0c0;
+            border: 15px solid white;
+            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.05);
+            transform: rotate(-2deg);
+            /* Ganti background ini pake foto asli lu */
+            background-image: url('https://via.placeholder.com/300x350/d9d0c0/969696?text=Your+Photo');
+            background-size: cover;
+        }
+
+        .hero .text {
+            flex: 1;
+            min-width: 250px;
+            transform: rotate(1deg);
+        }
+
+        .hero .text h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 4.5rem;
+            line-height: 1;
+            color: #1e1e1e;
+            border-bottom: 5px dashed #ff6b6b;
+            display: inline-block;
+        }
+
+        .hero .text .sticky-note {
+            background: #fffbcc;
+            padding: 20px;
+            margin-top: 20px;
+            transform: rotate(-1.5deg);
+            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.1);
+            font-style: italic;
+            border: 1px solid #ddd;
+        }
+
+        /* GRID PROJECT BERANTAKAN */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .project-item {
+            background: white;
+            padding: 25px;
+            border: 1px solid #ddd;
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.03);
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .project-item:nth-child(odd) {
+            transform: rotate(1deg);
+        }
+
+        .project-item:nth-child(even) {
+            transform: rotate(-1.5deg);
+            margin-top: 20px;
+        }
+
+        .project-item:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .project-item h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            border-bottom: 3px solid #ff6b6b;
+            display: inline-block;
+        }
+
+        .project-item .tag {
+            display: inline-block;
+            background: #1e1e1e;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 12px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            margin-top: 70px;
+            text-align: center;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 3px double #1e1e1e;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="photo"></div> <!-- Ganti background-image di CSS -->
+            <div class="text">
+                <h1>Hi, I'm <br>Your Name</h1>
+                <div class="sticky-note">
+                    ✏️ "I sketch, I code, I make a mess. <br>And that's the best part."
+                </div>
+                <p style="margin-top:20px; font-weight:300;">Designer &amp; Developer based in Indonesia. <br>This is my
+                    digital diary.</p>
+            </div>
+        </div>
+
+        <div class="projects">
+            <div class="project-item">
+                <h3>Rebrand Cafe</h3>
+                <p>Identity & packaging design for local roastery.</p>
+                <span class="tag">Branding</span>
+            </div>
+            <div class="project-item">
+                <h3>Weather App</h3>
+                <p>UI/UX with hand-drawn illustrations.</p>
+                <span class="tag">UI/UX</span>
+            </div>
+            <div class="project-item">
+                <h3>Zine Vol.1</h3>
+                <p>Personal photography zine, printed edition.</p>
+                <span class="tag">Print</span>
+            </div>
+            <div class="project-item">
+                <h3>Portfolio 2025</h3>
+                <p>This website you're looking at right now.</p>
+                <span class="tag">Web</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span>📬 hell0@me.com &nbsp;|&nbsp; 📷 @ig_handle</span>
+        </div>
+    </div>
+</body>
+
+</html>

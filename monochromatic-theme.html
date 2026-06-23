@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monochromatic + Texture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0ede8;
+            font-family: 'Georgia', serif;
+            color: #2c2c2c;
+            padding: 40px 20px;
+            /* TEXTURE GRAIN PAKE SVG */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ELEMEN ELEGAN */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            border-bottom: 2px solid #d4cfc7;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 400;
+            letter-spacing: -1px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            color: #6b655b;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid #2c2c2c;
+            padding: 8px 25px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: #f0ede8;
+        }
+
+        /* PROJECT GRID - SIMPLE & CLEAN */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .work {
+            background: #fcfaf7;
+            padding: 35px 25px;
+            border: 1px solid #e3dfd8;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .work:hover {
+            background: #2c2c2c;
+            color: #f0ede8;
+            border-color: #2c2c2c;
+        }
+
+        .work .num {
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #a09a8f;
+        }
+
+        .work h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin: 15px 0 10px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .work p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 70px;
+            padding-top: 30px;
+            border-top: 1px solid #d4cfc7;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: #6b655b;
+        }
+
+        .footer a {
+            color: #2c2c2c;
+            text-decoration: none;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Studio<br>Nama</h1>
+            <div class="sub">Design &amp; Code</div>
+            <div class="badge">Based in JKT / Since 2023</div>
+        </div>
+
+        <div class="grid">
+            <div class="work">
+                <div class="num">01</div>
+                <h2>Project Alpha</h2>
+                <p>Brand identity for sustainable fashion label. Clean, timeless, human.</p>
+            </div>
+            <div class="work">
+                <div class="num">02</div>
+                <h2>Project Beta</h2>
+                <p>Editorial website for art collective. Focus on typography and whitespace.</p>
+            </div>
+            <div class="work">
+                <div class="num">03</div>
+                <h2>Project Gamma</h2>
+                <p>Minimalist furniture catalog with tactile photography.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span>📧 studio@nama.com</span>
+            <span><a href="#">Instagram</a></span>
+            <span>📞 +62 812 3456 7890</span>
+        </div>
+    </div>
+</body>
+
+</html>

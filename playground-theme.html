@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Playground</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background: #0d0d0d;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* KURSOR KUSTOM */
+        #cursor {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            transition: 0.1s;
+            mix-blend-mode: difference;
+        }
+
+        #cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #ff3366;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            transition: 0.05s;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        /* TEKS KENA EFEK MOUSE */
+        h1 {
+            font-size: clamp(2.5rem, 10vw, 7rem);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -3px;
+        }
+
+        h1 .highlight {
+            color: #ff3366;
+        }
+
+        .sub {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-top: 20px;
+            opacity: 0.7;
+            border-left: 4px solid #ff3366;
+            padding-left: 20px;
+        }
+
+        /* GRID YANG BERGESER PAS HOVER */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 70px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 40px 25px;
+            border-radius: 8px;
+            transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid #2a2a2a;
+        }
+
+        .card:hover {
+            transform: scale(1.05) rotate(2deg);
+            background: #ff3366;
+            color: #0d0d0d;
+            border-color: #ff3366;
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+        }
+
+        .card p {
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        .footer {
+            margin-top: 100px;
+            text-align: center;
+            opacity: 0.4;
+            font-size: 0.9rem;
+        }
+
+        /* Efek scroll: background berubah */
+        .scroll-trigger {
+            height: 200vh;
+            /* biar bisa scroll panjang */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ELEMEN KURSOR -->
+    <div id="cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <div class="container">
+        <h1>Play <br><span class="highlight">With Me</span></h1>
+        <div class="sub">Move your mouse. Hover things. <br>This is not a static template.</div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Motion</h2>
+                <p>GSAP animations triggered by scroll.</p>
+            </div>
+            <div class="card">
+                <h2>Hover</h2>
+                <p>Every card reacts differently.</p>
+            </div>
+            <div class="card">
+                <h2>Cursor</h2>
+                <p>Custom cursor that follows your mouse.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Scroll down to see background change →</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== KURSOR INTERAKTIF =====
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 20 + 'px';
+            cursor.style.top = e.clientY - 20 + 'px';
+            cursorDot.style.left = e.clientX - 4 + 'px';
+            cursorDot.style.top = e.clientY - 4 + 'px';
+        });
+
+        // Hover effect buat card -> cursor membesar
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(1.8)';
+                cursor.style.borderColor = '#ff3366';
+            });
+            card.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.borderColor = '#fff';
+            });
+        });
+
+        // ===== SCROLL: BACKGROUND BERUBAH PELAN-PELAN =====
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const maxScroll = document.body.scrollHeight - window.innerHeight;
+            const progress = scrollY / maxScroll; // 0 - 1
+
+            // Ubah background dari hitam ke abu-abu gelap
+            const brightness = 0.05 + (progress * 0.3);
+            document.body.style.background = `rgb(${13 + progress * 100}, ${13 + progress * 90}, ${13 + progress * 80})`;
+        });
+    </script>
+</body>
+
+</html>
